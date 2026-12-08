@@ -16,7 +16,12 @@ WORKDIR /
 
 RUN python3 -m venv /cohpy-venv; \
     source /cohpy-venv/bin/activate; \
+    pip install uwsgi; \
     pip install -r /cohpy/requirements.txt
+
+COPY docker/start.sh /start.sh
+RUN chmod +x /start.sh
+CMD ["/start.sh"]
 
 
 # pip install -r /cohpy/requirements.txt

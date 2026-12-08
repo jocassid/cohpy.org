@@ -1,5 +1,9 @@
 #!/bin/bash
 
+if [ ! -d ssl ]; then
+  mkdir ssl
+fi
+
 openssl req \
   -x509 \
   -nodes \

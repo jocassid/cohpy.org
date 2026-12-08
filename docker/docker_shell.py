@@ -6,8 +6,19 @@ class DockerShell(Cmd):
 
     prompt = '(docker) '
 
-    def __init__(self, completekey='tab', stdin=None, stdout=None):
+    def __init__(
+            self,
+            completekey: str ='tab',
+            stdin=None,
+            stdout=None,
+    ):
         super().__init__(completekey, stdin, stdout)
+
+    def do_build(self, args: str):
+        print("Building Docker image...")
+
+    def do_run(self, args: str):
+        print("Running Docker container...")
 
     def do_quit(self, args: str):
         return True

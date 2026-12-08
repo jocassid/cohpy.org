@@ -20,7 +20,7 @@ echo "run of cohpy_django disabled"
 #  cohpy_org:one_container
 
 docker run --rm -p 443:443 \
-  -v "$(pwd)/docker/ssl:/etc/nginx/ssl:ro" \
+  -v "$(pwd)/ssl:/etc/nginx/ssl:ro" \
   cohpy_org:one_container
 
 echo "container should be running now"
