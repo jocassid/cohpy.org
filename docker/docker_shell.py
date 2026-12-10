@@ -20,6 +20,9 @@ class DockerShell(Cmd):
     def do_run(self, args: str):
         print("Running Docker container...")
 
+    def do_shell(self, args: str):
+        print("Opening shell in Docker container...")
+
     def do_quit(self, args: str):
         return True
 

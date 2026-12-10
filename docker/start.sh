@@ -7,6 +7,6 @@ set -e
 
 . /cohpy-venv/bin/activate
 
-uwsgi --ini /path/to/cohpy.ini &
+uwsgi --ini /cohpy/uwsgi.ini &
 
 exec nginx -g 'daemon off;'

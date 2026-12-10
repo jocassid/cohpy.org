@@ -16,7 +16,7 @@ from django.core.wsgi import get_wsgi_application
 
 os.environ.setdefault(
     "DJANGO_SETTINGS_MODULE",
-    "cohpy.config.settings.production",
+    "config.settings.production",
 )
 
 application = get_wsgi_application()

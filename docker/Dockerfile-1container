@@ -6,20 +6,23 @@ LABEL description="A single container that runs the cohpy.org website"
 # Automatically does the apk update and apk upgrade
 # --no-cache means that apk will NOT save the package index to the image
 # (helping to minimize container size)
-RUN apk add --no-cache --upgrade python3
+RUN apk add --no-cache --upgrade python3 py3-pip gcc musl-dev python3-dev \
+    	linux-headers pcre-dev
 
 COPY cohpy/ /cohpy
 COPY docker/index.html /usr/share/nginx/html/index.html
 COPY docker/https.conf /etc/nginx/conf.d/default.conf
+COPY docker/start.sh /start.sh
 
 WORKDIR /
 
 RUN python3 -m venv /cohpy-venv; \
     source /cohpy-venv/bin/activate; \
     pip install uwsgi; \
-    pip install -r /cohpy/requirements.txt
+    pip install -r /cohpy/requirements.txt; \
+    mkdir /var/log/uwsgi
 
-COPY docker/start.sh /start.sh
+
 RUN chmod +x /start.sh
 CMD ["/start.sh"]
 
